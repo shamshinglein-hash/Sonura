@@ -23,11 +23,16 @@ jobs:
       - name: Wrap with Capacitor
         run: |
           npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
-          echo '{"appId":"com.shin.v3game","appName":"V3 Game","webDir":"dist"}' > capacitor.config.json
+          echo '{"appId":"com.shin.turbo3dcar","appName":"Turbo 3d car","webDir":"dist"}' > capacitor.config.json
           rm -f capacitor.config.ts
-          rm -rf android
           npx cap add android
           npx cap sync android
       - name: Build APK
         run: |
           cd android
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SUNURA-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
