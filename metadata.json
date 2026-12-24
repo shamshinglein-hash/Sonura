@@ -1,0 +1,6 @@
+{
+  "name": "Sonora Studio",
+  "description": "Mobile-first multi-track music production studio with beat sequencer, piano roll, synthesizers, audio recording, mixer, and WAV export.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
