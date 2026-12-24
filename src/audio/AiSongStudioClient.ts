@@ -71,8 +71,25 @@ export interface AiVoiceSynthesisResponse {
   duetVoiceName?: string;
 }
 
+const API_BASE = (
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) || ''
+).replace(/\/+$/, '');
+
+function isNativeCapacitorApp(): boolean {
+  const cap = (
+    window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }
+  ).Capacitor;
+  return Boolean(cap?.isNativePlatform?.());
+}
+
 async function postJson<T>(url: string, body: unknown): Promise<T> {
-  const res = await fetch(url, {
+  if (!API_BASE && isNativeCapacitorApp()) {
+    throw new Error(
+      'This APK was built without VITE_API_BASE_URL. Use offline Beat Maker, Demo Beats, Instruments, Mixer, and WAV Export, or set VITE_API_BASE_URL in GitHub Repository Variables to enable cloud AI Voice & Lyrics.'
+    );
+  }
+  const targetUrl = API_BASE ? `${API_BASE}${url}` : url;
+  const res = await fetch(targetUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

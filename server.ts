@@ -111,6 +111,24 @@ function sanitizeJsonText(raw: string | undefined): string {
 const app = express();
 app.use(express.json({ limit: '4mb' }));
 
+app.use('/api', (req: Request, res: Response, next) => {
+  const origin = req.headers.origin;
+  if (
+    origin === 'https://localhost' ||
+    origin === 'http://localhost' ||
+    origin === 'capacitor://localhost'
+  ) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+  next();
+});
+
 app.get('/api/health', (_req: Request, res: Response) => {
   res.json({
     ok: true,
