@@ -11,11 +11,10 @@ import { buildVoiceFxChain, getPitchShiftedBuffer } from './VoiceFxProcessor';
 
 export function computeWaveformPeaks(buffer: AudioBuffer, bucketCount = 120): number[] {
   const channel = buffer.getChannelData(0);
-  const step = Math.max(1, Math.floor(channel.length / bucketCount));
   const peaks: number[] = [];
   for (let i = 0; i < bucketCount; i++) {
-    const start = i * step;
-    const end = Math.min(channel.length, start + step);
+    const start = Math.floor((i * channel.length) / bucketCount);
+    const end = Math.floor(((i + 1) * channel.length) / bucketCount);
     let maxVal = 0;
     for (let j = start; j < end; j++) {
       const abs = Math.abs(channel[j]);
